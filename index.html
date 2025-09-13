@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindWell - Your Mental Health Companion</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns@2.29.0/index.min.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">🧠</span>
+                <span class="brand-text">MindWell</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#dashboard" class="nav-link active" data-section="dashboard">Dashboard</a></li>
+                <li><a href="#checkin" class="nav-link" data-section="checkin">Check-in</a></li>
+                <li><a href="#journal" class="nav-link" data-section="journal">Journal</a></li>
+                <li><a href="#insights" class="nav-link" data-section="insights">Insights</a></li>
+                <li><a href="#recommendations" class="nav-link" data-section="recommendations">Wellness</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section active">
+            <div class="container">
+                <header class="section-header">
+                    <h1>Welcome back! 👋</h1>
+                    <p>How are you feeling today?</p>
+                </header>
+
+                <div class="dashboard-grid">
+                    <div class="card quick-checkin">
+                        <h2>Quick Mood Check-in</h2>
+                        <div class="mood-selector-mini">
+                            <button class="mood-btn mini" data-mood="1" title="Very Sad">😢</button>
+                            <button class="mood-btn mini" data-mood="2" title="Sad">😔</button>
+                            <button class="mood-btn mini" data-mood="3" title="Neutral">😐</button>
+                            <button class="mood-btn mini" data-mood="4" title="Happy">😊</button>
+                            <button class="mood-btn mini" data-mood="5" title="Very Happy">😄</button>
+                        </div>
+                        <button class="btn btn-primary" onclick="showSection('checkin')">Full Check-in</button>
+                    </div>
+
+                    <div class="card stats-card">
+                        <h3>Your Streak</h3>
+                        <div class="streak-display">
+                            <span class="streak-number" id="streak-count">0</span>
+                            <span class="streak-label">days</span>
+                        </div>
+                        <div class="streak-fire">🔥</div>
+                    </div>
+
+                    <div class="card mood-summary">
+                        <h3>This Week</h3>
+                        <div class="weekly-mood" id="weekly-mood">
+                            <div class="day-mood">
+                                <span>M</span>
+                                <span class="mood-dot" data-mood="0"></span>
+                            </div>
+                            <div class="day-mood">
+                                <span>T</span>
+                                <span class="mood-dot" data-mood="0"></span>
+                            </div>
+                            <div class="day-mood">
+                                <span>W</span>
+                                <span class="mood-dot" data-mood="0"></span>
+                            </div>
+                            <div class="day-mood">
+                                <span>T</span>
+                                <span class="mood-dot" data-mood="0"></span>
+                            </div>
+                            <div class="day-mood">
+                                <span>F</span>
+                                <span class="mood-dot" data-mood="0"></span>
+                            </div>
+                            <div class="day-mood">
+                                <span>S</span>
+                                <span class="mood-dot" data-mood="0"></span>
+                            </div>
+                            <div class="day-mood">
+                                <span>S</span>
+                                <span class="mood-dot" data-mood="0"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card recent-entry">
+                        <h3>Recent Reflection</h3>
+                        <p id="recent-entry-text">No entries yet. Start your wellness journey today!</p>
+                        <div class="entry-sentiment" id="recent-sentiment"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Check-in Section -->
+        <section id="checkin" class="section">
+            <div class="container">
+                <header class="section-header">
+                    <h1>Daily Check-in</h1>
+                    <p>Take a moment to reflect on how you're feeling</p>
+                </header>
+
+                <div class="checkin-form">
+                    <div class="card">
+                        <h2>How are you feeling today?</h2>
+                        <div class="mood-selector">
+                            <button class="mood-btn" data-mood="1" data-label="Very Sad">
+                                <span class="mood-emoji">😢</span>
+                                <span class="mood-label">Very Sad</span>
+                            </button>
+                            <button class="mood-btn" data-mood="2" data-label="Sad">
+                                <span class="mood-emoji">😔</span>
+                                <span class="mood-label">Sad</span>
+                            </button>
+                            <button class="mood-btn" data-mood="3" data-label="Neutral">
+                                <span class="mood-emoji">😐</span>
+                                <span class="mood-label">Neutral</span>
+                            </button>
+                            <button class="mood-btn" data-mood="4" data-label="Happy">
+                                <span class="mood-emoji">😊</span>
+                                <span class="mood-label">Happy</span>
+                            </button>
+                            <button class="mood-btn" data-mood="5" data-label="Very Happy">
+                                <span class="mood-emoji">😄</span>
+                                <span class="mood-label">Very Happy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Energy Level</h2>
+                        <div class="slider-container">
+                            <input type="range" id="energy-slider" min="1" max="10" value="5" class="slider">
+                            <div class="slider-labels">
+                                <span>Low</span>
+                                <span id="energy-value">5</span>
+                                <span>High</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Anxiety Level</h2>
+                        <div class="slider-container">
+                            <input type="range" id="anxiety-slider" min="1" max="10" value="5" class="slider">
+                            <div class="slider-labels">
+                                <span>Calm</span>
+                                <span id="anxiety-value">5</span>
+                                <span>Anxious</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Sleep Quality (last night)</h2>
+                        <div class="rating-stars">
+                            <span class="star" data-rating="1">⭐</span>
+                            <span class="star" data-rating="2">⭐</span>
+                            <span class="star" data-rating="3">⭐</span>
+                            <span class="star" data-rating="4">⭐</span>
+                            <span class="star" data-rating="5">⭐</span>
+                        </div>
+                        <p class="rating-description" id="sleep-description">Rate your sleep</p>
+                    </div>
+
+                    <div class="card">
+                        <h2>What's on your mind?</h2>
+                        <textarea id="daily-notes" placeholder="Share your thoughts, feelings, or anything significant about today..." rows="4"></textarea>
+                        <div class="sentiment-analysis" id="sentiment-display" style="display: none;">
+                            <div class="sentiment-result">
+                                <span class="sentiment-label">Detected mood:</span>
+                                <span class="sentiment-value" id="sentiment-value"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary btn-large" id="save-checkin">Complete Check-in</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Journal Section -->
+        <section id="journal" class="section">
+            <div class="container">
+                <header class="section-header">
+                    <h1>Journal Entries</h1>
+                    <p>Your personal space for reflection and growth</p>
+                </header>
+
+                <div class="journal-container">
+                    <div class="card journal-form">
+                        <h2>New Entry</h2>
+                        <input type="text" id="journal-title" placeholder="Entry title (optional)" class="journal-title-input">
+                        <textarea id="journal-content" placeholder="What's on your mind today? How are you feeling? What are you grateful for?" rows="6"></textarea>
+                        <div class="journal-actions">
+                            <div class="sentiment-preview" id="journal-sentiment"></div>
+                            <button class="btn btn-primary" id="save-journal">Save Entry</button>
+                        </div>
+                    </div>
+
+                    <div class="journal-entries" id="journal-entries">
+                        <div class="card empty-state">
+                            <h3>No entries yet</h3>
+                            <p>Start writing to capture your thoughts and track your mental health journey.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Insights Section -->
+        <section id="insights" class="section">
+            <div class="container">
+                <header class="section-header">
+                    <h1>Your Insights</h1>
+                    <p>Understand your patterns and track your progress</p>
+                </header>
+
+                <div class="insights-grid">
+                    <div class="card chart-card">
+                        <h2>Mood Trends (Last 30 Days)</h2>
+                        <canvas id="mood-chart" width="400" height="200"></canvas>
+                    </div>
+
+                    <div class="card chart-card">
+                        <h2>Weekly Overview</h2>
+                        <canvas id="weekly-chart" width="400" height="200"></canvas>
+                    </div>
+
+                    <div class="card stats-overview">
+                        <h2>Statistics</h2>
+                        <div class="stat-grid">
+                            <div class="stat-item">
+                                <span class="stat-number" id="avg-mood">0</span>
+                                <span class="stat-label">Avg Mood</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="total-entries">0</span>
+                                <span class="stat-label">Total Entries</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="best-day">-</span>
+                                <span class="stat-label">Best Day</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number" id="current-streak">0</span>
+                                <span class="stat-label">Current Streak</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card insights-summary">
+                        <h2>Insights Summary</h2>
+                        <div id="insights-content">
+                            <p>Complete a few check-ins to see personalized insights about your mental health patterns.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recommendations Section -->
+        <section id="recommendations" class="section">
+            <div class="container">
+                <header class="section-header">
+                    <h1>Wellness Recommendations</h1>
+                    <p>Personalized suggestions to support your mental health</p>
+                </header>
+
+                <div class="recommendations-grid">
+                    <div class="card recommendation-card breathing">
+                        <div class="recommendation-icon">🫁</div>
+                        <h3>Breathing Exercise</h3>
+                        <p>Take 5 minutes for deep breathing to reduce stress and anxiety</p>
+                        <button class="btn btn-secondary" onclick="startBreathingExercise()">Start Exercise</button>
+                    </div>
+
+                    <div class="card recommendation-card meditation">
+                        <div class="recommendation-icon">🧘‍♀️</div>
+                        <h3>Mindfulness</h3>
+                        <p>Practice a short meditation to center yourself</p>
+                        <button class="btn btn-secondary" onclick="startMeditation()">Start Meditation</button>
+                    </div>
+
+                    <div class="card recommendation-card gratitude">
+                        <div class="recommendation-icon">🙏</div>
+                        <h3>Gratitude Practice</h3>
+                        <p>Write down three things you're grateful for today</p>
+                        <button class="btn btn-secondary" onclick="showGratitude()">Start Practice</button>
+                    </div>
+
+                    <div class="card recommendation-card movement">
+                        <div class="recommendation-icon">🚶‍♀️</div>
+                        <h3>Movement</h3>
+                        <p>Take a 10-minute walk or do light stretching</p>
+                        <button class="btn btn-secondary" onclick="startMovement()">Get Moving</button>
+                    </div>
+
+                    <div class="card recommendation-card social">
+                        <div class="recommendation-icon">💬</div>
+                        <h3>Connect</h3>
+                        <p>Reach out to a friend or loved one</p>
+                        <button class="btn btn-secondary" onclick="showConnection()">Connect</button>
+                    </div>
+
+                    <div class="card recommendation-card nature">
+                        <div class="recommendation-icon">🌳</div>
+                        <h3>Nature</h3>
+                        <p>Spend time outdoors or look at nature photos</p>
+                        <button class="btn btn-secondary" onclick="showNature()">Explore Nature</button>
+                    </div>
+                </div>
+
+                <div class="personalized-recommendations" id="personalized-recs">
+                    <div class="card">
+                        <h2>Personalized for You</h2>
+                        <div id="personal-rec-content">
+                            <p>Based on your recent mood patterns, we'll provide tailored recommendations to support your wellbeing.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Breathing Exercise Modal -->
+    <div class="modal" id="breathing-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('breathing-modal')">&times;</span>
+            <h2>Breathing Exercise</h2>
+            <div class="breathing-container">
+                <div class="breathing-circle" id="breathing-circle">
+                    <div class="breathing-text" id="breathing-text">Get Ready</div>
+                </div>
+                <button class="btn btn-primary" id="start-breathing">Start</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Meditation Modal -->
+    <div class="modal" id="meditation-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('meditation-modal')">&times;</span>
+            <h2>5-Minute Mindfulness</h2>
+            <div class="meditation-container">
+                <div class="meditation-timer" id="meditation-timer">5:00</div>
+                <p>Find a comfortable position and focus on your breath</p>
+                <button class="btn btn-primary" id="start-meditation">Start Meditation</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gratitude Modal -->
+    <div class="modal" id="gratitude-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('gratitude-modal')">&times;</span>
+            <h2>Gratitude Practice</h2>
+            <div class="gratitude-container">
+                <p>Write down three things you're grateful for today:</p>
+                <div class="gratitude-inputs">
+                    <input type="text" placeholder="I'm grateful for..." class="gratitude-input">
+                    <input type="text" placeholder="I'm grateful for..." class="gratitude-input">
+                    <input type="text" placeholder="I'm grateful for..." class="gratitude-input">
+                </div>
+                <button class="btn btn-primary" onclick="saveGratitude()">Save Gratitude</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="js/sentiment.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/recommendations.js"></script>
